@@ -1,9 +1,36 @@
-name: Vanish
+name: EasyVanish
+version: '${project.version}'
+main: de.ivcx.easyvanish.Main
+api-version: '26.3'
 author: Ivcx
-version: 1.0
-main: de.ivcx.vanish.Main
+description: Macht Spieler unsichtbar und zeigt eine Liste aller unsichtbaren Spieler.
+prefix: EasyVanish
+depend: [LuckPerms]
 commands:
-     v:
-          description: Hides a player
-     vanish:
-          description: Hides a player
+  v:
+    description: Schaltet deine Unsichtbarkeit oder die eines anderen Spielers um.
+    usage: /v [Spieler]
+  vanish:
+    description: Schaltet deine Unsichtbarkeit oder die eines anderen Spielers um.
+    usage: /vanish [Spieler]
+  vlist:
+    description: Zeigt alle unsichtbaren Spieler an (online und offline).
+    usage: /vlist
+    aliases: [vanishlist]
+permissions:
+  easysystems.vanish.*:
+    description: Gewährt alle Vanish-Berechtigungen.
+    default: op
+    children:
+      easysystems.vanish.use: true
+      easysystems.vanish.others: true
+      easysystems.vanish.see: true
+  easysystems.vanish.use:
+    description: Erlaubt es, dich selbst unsichtbar zu machen.
+    default: op
+  easysystems.vanish.others:
+    description: Erlaubt es, andere Spieler unsichtbar zu machen.
+    default: op
+  easysystems.vanish.see:
+    description: Erlaubt es, unsichtbare Spieler zu sehen und die Liste zu öffnen.
+    default: op

@@ -1,60 +1,99 @@
 ![Title](https://cdn.modrinth.com/data/cached_images/bc255a6940ee58b4974530854bc34fd8bf782420.png)
-# What does the Plugin do?
-This plugin gives you an easy to use and still customisable vanish system for your Minecraft Server.
 
-# Currently supportet Versions by the repo
-- Spigot/Paper/Bukkit 1.21.8
+# EasyVanish
 
-# Features
-- Vanished players are remembered (even after server restarts!)
-- Suffix over head of vanished players (toggleable & customisable)
-- Particles when switching to and from vanish (toggleable)
-- See vanished players (If required permissions are met)
-- Toggle vanish for other players (If required permissions are met)
-- All permissions are customisable
-- Item pickup and mobs targeting the vanished players are disabled by default (toggleable)
+EasyVanish macht Spieler unsichtbar, verhindert Störungen durch Mobs und Item-Aufnahme und zeigt eine Liste aller unsichtbaren Spieler (früher unter dem Namen "Vanish" veröffentlicht).
 
-# Information
-- This plugin does **not** change the player preview from the server list. Vanished players are still visible there. Try turning the preview list off if this bothers you or disabling the reporting of playernames.
+Teil der **EasySystems**-Pluginreihe von Ivcx.
 
-## Permissions and Commands
-| **Commands**        |**Description**          | **Permissions**       |
-|---------------------|-------------------------|-----------------------|
-| /v                  | Vanish yourself         | Vanish.use            |
-| /vanish             | Vanish yourself         | Vanish.use            |
-| /v (Player)         | Vanish other players    | Vanish.others         |
-| /vanish (Player)    | Vanish other players    | Vanish.others         |
+## Features
 
-## Passive permissions
-|**Description**          | **Permissions**       |
-|-------------------------|-----------------------|
-| See vanished players    | Vanish.seeOthers      |
+- Dich selbst unsichtbar machen oder andere Spieler (`/v [Spieler]`)
+- Berechtigte Spieler sehen unsichtbare Spieler weiterhin (See-others)
+- Vanish-Liste als GUI (Köpfe aller unsichtbaren Spieler, online und offline); in der Konsole als Textliste
+- Actionbar-Hinweis für unsichtbare Spieler (blinkend, Text konfigurierbar)
+- LuckPerms-Suffix über dem Kopf unsichtbarer Spieler (konfigurierbar, abschaltbar)
+- Partikeleffekt beim Wechsel (abschaltbar)
+- Unsichtbare Spieler haben keine Join-/Quit-Nachricht, bekommen keine Advancements und werden (standardmäßig) nicht von Mobs verfolgt und heben keine Items auf
+- Der Vanish-Status bleibt über Server-Neustarts erhalten
 
-## Config file
-```
+## Voraussetzungen
+
+- Paper 26.3
+- Java 25
+- LuckPerms
+
+## Installation
+
+1. `EasyVanish-1.0.jar` in den Ordner `plugins/` legen.
+2. Die alte `Vanish`-Jar entfernen.
+3. Server neu starten.
+
+Beim ersten Start wird alles Nötige automatisch übernommen:
+
+- `config.yml` und `vanished.yml` aus `plugins/Vanish` werden nach `plugins/EasyVanish` kopiert (nur wenn dort noch nichts existiert).
+- Alte Config-Werte werden migriert: altes Präfix (`Vanish.System.Prefix`) wird zum neuen Key `prefix`, alter Standard-Suffix und alte englische Actionbar-Nachricht werden auf die neuen Standards gesetzt.
+- Alte Permission-Standards werden ersetzt: `Vanish.use` wird zu `easysystems.vanish.use`, `Vanish.others` zu `easysystems.vanish.others`, `Vanish.seeOthers` zu `easysystems.vanish.see`. Bitte passe deine Permission-Vergabe (z. B. in LuckPerms) entsprechend an.
+
+## Befehle
+
+| Befehl | Aliase | Beschreibung | Permission |
+|--------|--------|--------------|------------|
+| `/v [Spieler]` | `/vanish` | Schaltet deine Unsichtbarkeit oder die eines anderen Spielers um | `easysystems.vanish.use` (selbst), `easysystems.vanish.others` (andere) |
+| `/vlist` | `/vanishlist` | Zeigt alle unsichtbaren Spieler an (online und offline) | `easysystems.vanish.see` |
+
+## Permissions
+
+| Permission | Standard | Beschreibung |
+|------------|----------|--------------|
+| `easysystems.vanish.*` | op | Gewährt alle Vanish-Berechtigungen |
+| `easysystems.vanish.use` | op | Erlaubt es, dich selbst unsichtbar zu machen |
+| `easysystems.vanish.others` | op | Erlaubt es, andere Spieler unsichtbar zu machen |
+| `easysystems.vanish.see` | op | Erlaubt es, unsichtbare Spieler zu sehen und die Liste zu öffnen |
+
+## Konfiguration
+
+Die Datei `plugins/EasyVanish/config.yml` mit allen Standardwerten (fehlende Keys werden beim Start automatisch ergänzt):
+
+```yaml
+# Präfix für Chat-Rückmeldungen (MiniMessage-Format)
+prefix: '<gold>EasyVanish</gold> <dark_gray>┃</dark_gray> '
 Vanish:
-  System:
-    Prefix: '&eVanish &8>'
   User:
-    Suffix: '&8[&eV&8]'
+    Suffix: '&8[&6V&8]'
+    ActionBarMessage: Du bist unsichtbar!
   Settings:
     EnableParticles: true
+    EnableSuffix: true
+    EnableActionBar: true
     EnableItemPickup: false
     EnableMobTarget: false
-    EnableSuffix: true
   Permissions:
-    Use: Vanish.use
-    UseOnOthers: Vanish.others
-    SeeVanished: Vanish.seeOthers
-
+    Use: easysystems.vanish.use
+    UseOnOthers: easysystems.vanish.others
+    SeeVanished: easysystems.vanish.see
 ```
-### Explanation
-- **Prefix** = The Prefix the plugin uses in chat
-- **Suffix** = The Suffix used in the name of vanished players
-- **EnableParticles** = Use particles when switching to an from vanish
-- **EnableItemPickup** = If players should be able to pick up items when vanished
-- **EnableMobTarget** = If players should be targetet by mobs when vanished
-- **EnableSuffix** = If the Suffix should be used
-- **Use** = Permission required for use of the vanish command
-- **UseOnOthers** = Permission required for use of the vanish command on other players
-- **SeeVanished** = Permission required to see other vanished players
+
+| Key | Beschreibung |
+|-----|--------------|
+| `prefix` | Präfix vor Chat-Rückmeldungen |
+| `Vanish.User.Suffix` | LuckPerms-Suffix für unsichtbare Spieler |
+| `Vanish.User.ActionBarMessage` | Text der Actionbar (blinkt zwischen hell- und dunkelgrün) |
+| `Vanish.Settings.EnableParticles` | Partikel beim Wechsel |
+| `Vanish.Settings.EnableSuffix` | Suffix anzeigen |
+| `Vanish.Settings.EnableActionBar` | Actionbar anzeigen (Änderung wirkt nach Neustart) |
+| `Vanish.Settings.EnableItemPickup` | Unsichtbare dürfen Items aufheben |
+| `Vanish.Settings.EnableMobTarget` | Mobs dürfen unsichtbare Spieler anvisieren |
+| `Vanish.Permissions.*` | Permission-Namen für Nutzen, Nutzen bei anderen und Sehen |
+
+`prefix` und `ActionBarMessage` verwenden das [MiniMessage-Format](https://docs.advntr.dev/minimessage/format.html). Der `Suffix` wird an LuckPerms übergeben und nutzt stattdessen klassische Legacy-Farbcodes mit `&`.
+
+Hinweis: Die Spielerliste im Server-Menü wird nicht verändert, unsichtbare Spieler sind dort weiterhin sichtbar.
+
+## Bauen
+
+```bash
+JAVA_HOME=/pfad/zu/jdk-25 mvn clean package
+```
+
+Das Ergebnis liegt in `target/EasyVanish-1.0.jar`.

@@ -1,4 +1,4 @@
-package de.ivcx.vanish;
+package de.ivcx.easyvanish;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,7 +14,7 @@ public class SaveArray extends JavaPlugin{
 	private static final File listFile;
 	private static final YamlConfiguration config;
 	static {
-		listFile = new File("plugins" + File.separator + "Vanish" + File.separator + "vanished.yml");
+		listFile = new File(Main.getInstance().getDataFolder(), "vanished.yml");
 		config = YamlConfiguration.loadConfiguration(listFile);
 	}
 	private static Logger log = Bukkit.getLogger();
