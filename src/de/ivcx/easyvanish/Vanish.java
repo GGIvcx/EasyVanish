@@ -27,6 +27,7 @@ public class Vanish {
 	
 	public static void showPlayer (Player player) {
 		Player t = (Player)player;
+		t.removeMetadata("vanished", Main.getInstance());
 		for (Player all : Bukkit.getOnlinePlayers()) {
 			all.showPlayer(t); // deliberately the deprecated no-plugin overload: stable null key, survives /plm reload (plugin overload is keyed per instance)
 		}
@@ -36,6 +37,7 @@ public class Vanish {
 	
 	public static void hidePlayer (Player player) {
 		Player t = (Player)player;
+		t.setMetadata("vanished", new org.bukkit.metadata.FixedMetadataValue(Main.getInstance(), true));
 		for (Player all : Bukkit.getOnlinePlayers()) {
 			if (all.hasPermission(Main.getInstance().getConfig().getString("Vanish.Permissions.SeeVanished"))) {
 				all.showPlayer(t);

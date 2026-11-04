@@ -54,6 +54,8 @@ public class Main extends JavaPlugin{
 	
 	public void onDisable() {
 		SaveArray.saveVanished();
+		// Drop "vanished" metadata so no stale flag survives a reload/unload (onEnable re-sets it)
+		for (Player t : Bukkit.getOnlinePlayers()) t.removeMetadata("vanished", this);
 
 		// Stop action bar task
 		if (actionBarTask != null) {
