@@ -12,6 +12,7 @@ import org.bukkit.scheduler.BukkitTask;
 
 import de.ivcx.easyvanish.commands.CMDvanish;
 import de.ivcx.easyvanish.commands.CMDvlist;
+import de.ivcx.easyvanish.commands.CMDvsettings;
 import de.ivcx.easyvanish.listener.Events;
 import net.kyori.adventure.text.Component;
 import net.luckperms.api.LuckPerms;
@@ -38,6 +39,7 @@ public class Main extends JavaPlugin{
 		getCommand("v").setExecutor(new CMDvanish());
 		getCommand("vanish").setExecutor(new CMDvanish());
 		getCommand("vlist").setExecutor(new CMDvlist());
+		getCommand("vsettings").setExecutor(new CMDvsettings());
 
 		getServer().getPluginManager().registerEvents(new Events(), this);
 
@@ -109,9 +111,12 @@ public class Main extends JavaPlugin{
 		this.getConfig().addDefault("Vanish.Settings.EnableActionBar", true);
 		this.getConfig().addDefault("Vanish.Settings.EnableItemPickup", false);
 		this.getConfig().addDefault("Vanish.Settings.EnableMobTarget", false);
+		this.getConfig().addDefault("Vanish.Settings.HideAdvancements", true);
+		this.getConfig().addDefault("Vanish.Settings.HideFromServerList", true);
 		this.getConfig().addDefault("Vanish.Permissions.Use", "easysystems.vanish.use");
 		this.getConfig().addDefault("Vanish.Permissions.UseOnOthers", "easysystems.vanish.others");
 		this.getConfig().addDefault("Vanish.Permissions.SeeVanished", "easysystems.vanish.see");
+		this.getConfig().addDefault("Vanish.Permissions.Settings", "easysystems.vanish.settings");
 		this.getConfig().options().copyDefaults(true);
 		this.saveConfig();
 		// Hidden from the command tree for players without rights; ';' = any of
@@ -120,18 +125,16 @@ public class Main extends JavaPlugin{
 		getCommand("v").setPermission(use + ";" + others);
 		getCommand("vanish").setPermission(use + ";" + others);
 		getCommand("vlist").setPermission(getConfig().getString("Vanish.Permissions.SeeVanished"));
-		for (String c : new String[] {"v", "vanish", "vlist"}) getCommand(c).permissionMessage(Msg.parse(getConfig().getString("prefix") + "<red>Dafür hast du keine Berechtigung."));
+		getCommand("vsettings").setPermission(getConfig().getString("Vanish.Permissions.Settings"));
+		for (String c : new String[] {"v", "vanish", "vlist", "vsettings"}) getCommand(c).permissionMessage(Msg.parse(getConfig().getString("prefix") + "<red>Dafür hast du keine Berechtigung."));
 		getLogger().info("config.yml wurde erfolgreich (neu) geladen.");
     }
 
 	private void startActionBarRotation() {
-		// Check if action bar is enabled in config
-		if (!this.getConfig().getBoolean("Vanish.Settings.EnableActionBar")) {
-			return;
-		}
-
 		// Run task every 20 ticks (1 second) for blinking effect
 		actionBarTask = Bukkit.getScheduler().runTaskTimer(this, () -> {
+			// Read live so the /vsettings toggle takes effect without restart
+			if (!getConfig().getBoolean("Vanish.Settings.EnableActionBar")) return;
 			// Get action bar message from config
 			String messageString = this.getConfig().getString("Vanish.User.ActionBarMessage");
 

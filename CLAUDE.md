@@ -20,7 +20,8 @@ Non-standard layout: `pom.xml`, `plugin.yml`, `config.yml` live at the folder ro
 - `SaveArray` - loads/saves `vanished.yml` (`vanished.Players`).
 - `Scoreboards` - sets/removes a transient LuckPerms suffix (priority 100).
 - `commands/CMDvanish` (`/v`, `/vanish` - two separate commands, same executor), `commands/CMDvlist` (`/vlist`, alias `vanishlist`, GUI with `CMDvlist.Holder`).
-- `listener/Events` - join/quit, item pickup, mob targeting, advancements, vlist GUI clicks/drags.
+- `commands/CMDvsettings` (`/vsettings`, alias `vanishsettings`, perm `easysystems.vanish.settings`) - GUI (`CMDvsettings.Holder`) toggling the boolean `Vanish.Settings.*` values; saves config live (actionbar task checks the flag each tick).
+- `listener/Events` - join/quit, server list ping (hides vanished players), item pickup, mob targeting, advancements, vlist GUI clicks/drags.
 
 Files: `config.yml` (only `prefix`, everything else via `addDefault` in `initConfig`); data folder `plugins/EasyVanish/` with `config.yml` and `vanished.yml`.
 

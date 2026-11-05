@@ -17,6 +17,10 @@ commands:
     description: Zeigt alle unsichtbaren Spieler an (online und offline).
     usage: /vlist
     aliases: [vanishlist]
+  vsettings:
+    description: Öffnet die Einstellungen des Plugins.
+    usage: /vsettings
+    aliases: [vanishsettings]
 permissions:
   easysystems.vanish.*:
     description: Gewährt alle Vanish-Berechtigungen.
@@ -25,6 +29,7 @@ permissions:
       easysystems.vanish.use: true
       easysystems.vanish.others: true
       easysystems.vanish.see: true
+      easysystems.vanish.settings: true
   easysystems.vanish.use:
     description: Erlaubt es, dich selbst unsichtbar zu machen.
     default: op
@@ -33,4 +38,7 @@ permissions:
     default: op
   easysystems.vanish.see:
     description: Erlaubt es, unsichtbare Spieler zu sehen und die Liste zu öffnen.
+    default: op
+  easysystems.vanish.settings:
+    description: Erlaubt es, die Einstellungen im Spiel zu ändern.
     default: op
