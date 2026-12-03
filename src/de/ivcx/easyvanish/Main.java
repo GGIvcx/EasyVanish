@@ -14,6 +14,7 @@ import de.ivcx.easyvanish.commands.CMDvanish;
 import de.ivcx.easyvanish.commands.CMDvlist;
 import de.ivcx.easyvanish.commands.CMDvsettings;
 import de.ivcx.easyvanish.listener.Events;
+import de.ivcx.easyvanish.listener.SilentContainers;
 import net.kyori.adventure.text.Component;
 import net.luckperms.api.LuckPerms;
 
@@ -23,6 +24,7 @@ public class Main extends JavaPlugin{
 	private static LuckPerms luckPerms;
 	private BukkitTask actionBarTask;
 	private boolean colorToggle = false;
+	private SilentContainers silentContainers;
 
 	public static ArrayList<String> Vanished = new ArrayList<>();
 	
@@ -42,6 +44,8 @@ public class Main extends JavaPlugin{
 		getCommand("vsettings").setExecutor(new CMDvsettings());
 
 		getServer().getPluginManager().registerEvents(new Events(), this);
+		silentContainers = new SilentContainers();
+		getServer().getPluginManager().registerEvents(silentContainers, this);
 
 		initConfig();
 		startActionBarRotation();
@@ -55,6 +59,7 @@ public class Main extends JavaPlugin{
 	}
 	
 	public void onDisable() {
+		if (silentContainers != null) silentContainers.closeAll();
 		SaveArray.saveVanished();
 		// Drop "vanished" metadata so no stale flag survives a reload/unload (onEnable re-sets it)
 		for (Player t : Bukkit.getOnlinePlayers()) t.removeMetadata("vanished", this);
@@ -113,6 +118,7 @@ public class Main extends JavaPlugin{
 		this.getConfig().addDefault("Vanish.Settings.EnableMobTarget", false);
 		this.getConfig().addDefault("Vanish.Settings.HideAdvancements", true);
 		this.getConfig().addDefault("Vanish.Settings.HideFromServerList", true);
+		this.getConfig().addDefault("Vanish.Settings.SilentContainers", true);
 		this.getConfig().addDefault("Vanish.Permissions.Use", "easysystems.vanish.use");
 		this.getConfig().addDefault("Vanish.Permissions.UseOnOthers", "easysystems.vanish.others");
 		this.getConfig().addDefault("Vanish.Permissions.SeeVanished", "easysystems.vanish.see");

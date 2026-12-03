@@ -44,8 +44,10 @@ public class CMDvsettings implements CommandExecutor {
 			"Unsichtbare Spieler erhalten keine", "Fortschritte und Chat-Meldungen."},
 		{"Vanish.Settings.HideFromServerList", "Serverliste verbergen", Material.COMPASS,
 			"Verbirgt unsichtbare Spieler in der", "Serverliste und der Spielerzahl."},
+		{"Vanish.Settings.SilentContainers", "Stille Container", Material.CHEST,
+			"Unsichtbare Spieler öffnen Kisten und", "Co. ohne Animation, Ton und Vibration."},
 	};
-	// icons in row 1 at columns 1-7 (contiguous), status item directly below; close centred in bottom row
+	// icons in row 1 at columns 1-8 (contiguous), status item directly below; close centred in bottom row
 	private static final int SIZE = 36, CLOSE = SIZE - 5;
 
 	/** Icon slot of setting i. */
@@ -95,7 +97,7 @@ public class CMDvsettings implements CommandExecutor {
 			return;
 		}
 		int col = slot % 9;
-		int i = (slot / 9 == 1 || slot / 9 == 2) && col >= 1 && col <= 7 ? col - 1 : -1;
+		int i = (slot / 9 == 1 || slot / 9 == 2) && col >= 1 && col <= 8 ? col - 1 : -1;
 		if (slot == CLOSE) {
 			p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
 			p.closeInventory();

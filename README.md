@@ -15,6 +15,7 @@ Teil der **EasySystems**-Pluginreihe von Ivcx.
 - LuckPerms-Suffix über dem Kopf unsichtbarer Spieler (konfigurierbar, abschaltbar)
 - Partikeleffekt beim Wechsel (abschaltbar)
 - Unsichtbare Spieler haben keine Join-/Quit-Nachricht, bekommen keine Advancements und werden (standardmäßig) nicht von Mobs verfolgt und heben keine Items auf
+- Unsichtbare Spieler öffnen Truhen, Redstone-Truhen, Fässer, Shulkerboxen und Endertruhen lautlos (keine Deckel-Animation, kein Ton, keine Sculk-Vibration, kein Redstone-Signal bei Redstone-Kisten); abschaltbar
 - Der Vanish-Status bleibt über Server-Neustarts erhalten
 
 ## Voraussetzungen
@@ -68,6 +69,9 @@ Vanish:
     EnableActionBar: true
     EnableItemPickup: false
     EnableMobTarget: false
+    HideAdvancements: true
+    HideFromServerList: true
+    SilentContainers: true
   Permissions:
     Use: easysystems.vanish.use
     UseOnOthers: easysystems.vanish.others
@@ -84,9 +88,12 @@ Vanish:
 | `Vanish.Settings.EnableActionBar` | Actionbar anzeigen (Änderung wirkt nach Neustart) |
 | `Vanish.Settings.EnableItemPickup` | Unsichtbare dürfen Items aufheben |
 | `Vanish.Settings.EnableMobTarget` | Mobs dürfen unsichtbare Spieler anvisieren |
+| `Vanish.Settings.SilentContainers` | Unsichtbare öffnen Container lautlos (siehe unten) |
 | `Vanish.Permissions.*` | Permission-Namen für Nutzen, Nutzen bei anderen und Sehen |
 
 `prefix` und `ActionBarMessage` verwenden das [MiniMessage-Format](https://docs.advntr.dev/minimessage/format.html). Der `Suffix` wird an LuckPerms übergeben und nutzt stattdessen klassische Legacy-Farbcodes mit `&`.
+
+Stille Container: Unsichtbare Spieler (nicht im Zuschauermodus) bekommen beim Rechtsklick auf Truhe, Redstone-Truhe, Fass oder Shulkerbox eine virtuelle Kopie des Inhalts; jede Änderung wird sofort in den echten Behälter übernommen. Solange die Kopie offen ist, sind Trichter blockiert; öffnet, zerstört oder sprengt jemand anderes den Behälter, wird die Kopie vorher geschlossen. Endertruhen werden direkt geöffnet. Abgeschlossene (Lock) oder verdeckte Truhen werden unverändert vom Spiel behandelt (mit Geräuschen).
 
 Hinweis: Die Spielerliste im Server-Menü wird nicht verändert, unsichtbare Spieler sind dort weiterhin sichtbar.
 

@@ -21,6 +21,7 @@ Non-standard layout: `pom.xml`, `plugin.yml`, `config.yml` live at the folder ro
 - `Scoreboards` - sets/removes a transient LuckPerms suffix (priority 100).
 - `commands/CMDvanish` (`/v`, `/vanish` - two separate commands, same executor), `commands/CMDvlist` (`/vlist`, alias `vanishlist`, GUI with `CMDvlist.Holder`).
 - `commands/CMDvsettings` (`/vsettings`, alias `vanishsettings`, perm `easysystems.vanish.settings`) - GUI (`CMDvsettings.Holder`) toggling the boolean `Vanish.Settings.*` values; saves config live (actionbar task checks the flag each tick).
+- `listener/SilentContainers` - setting `Vanish.Settings.SilentContainers` (default true): vanished right-click on chest/barrel/shulker opens a virtual copy (`Holder` with snapshot), written through to the real container before each click, 1 tick after and on close, only while the real one still equals the snapshot (else close, hand back net additions). Hoppers blocked meanwhile; other opener/break/explosion/piston/entity-change closes the copy first (no visible lock). Ender chest opens `getEnderChest()` directly. Paper has no native silent-open API.
 - `listener/Events` - join/quit, server list ping (hides vanished players), item pickup, mob targeting, advancements, vlist GUI clicks/drags.
 
 Files: `config.yml` (only `prefix`, everything else via `addDefault` in `initConfig`); data folder `plugins/EasyVanish/` with `config.yml` and `vanished.yml`.
