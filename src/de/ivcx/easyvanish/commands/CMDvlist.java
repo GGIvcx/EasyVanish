@@ -52,18 +52,22 @@ public class CMDvlist implements CommandExecutor{
 		if (n == 0) {
 			inv.setItem(rows / 2 * 9 + 4, item(Material.BARRIER, Msg.parse("<!italic><red>Keine Spieler sind unsichtbar")));
 		}
-		int slot = 10;
-		for (String name : Main.Vanished) {
-			if (slot >= (rows - 1) * 9) break;
-			ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-			SkullMeta meta = (SkullMeta) head.getItemMeta();
-			// IfCached: never blocks the main thread on a Mojang lookup for offline names
-			org.bukkit.OfflinePlayer owner = Bukkit.getOfflinePlayerIfCached(name);
-			if (owner != null) meta.setOwningPlayer(owner);
-			meta.displayName(Msg.parse("<!italic><gold><name>", Placeholder.unparsed("name", name)));
-			head.setItemMeta(meta);
-			inv.setItem(slot, head);
-			slot += (slot % 9 == 7) ? 3 : 1;
+		// heads per row centred: odd count contiguous around column 4, even count with the centre column free
+		java.util.Iterator<String> it = Main.Vanished.iterator();
+		for (int row = 1; row < rows - 1 && it.hasNext(); row++) {
+			int k = Math.min(7, Main.Vanished.size() - (row - 1) * 7);
+			for (int j = 0; j < k && it.hasNext(); j++) {
+				int col = k % 2 == 1 ? 4 - k / 2 + j : (j < k / 2 ? 4 - k / 2 + j : 5 + j - k / 2);
+				String name = it.next();
+				ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+				SkullMeta meta = (SkullMeta) head.getItemMeta();
+				// IfCached: never blocks the main thread on a Mojang lookup for offline names
+				org.bukkit.OfflinePlayer owner = Bukkit.getOfflinePlayerIfCached(name);
+				if (owner != null) meta.setOwningPlayer(owner);
+				meta.displayName(Msg.parse("<!italic><gold><name>", Placeholder.unparsed("name", name)));
+				head.setItemMeta(meta);
+				inv.setItem(row * 9 + col, head);
+			}
 		}
 		inv.setItem(rows * 9 - 5, item(Material.BARRIER, Msg.parse("<!italic><red>Schließen")));
 		p.openInventory(inv);

@@ -47,11 +47,12 @@ public class CMDvsettings implements CommandExecutor {
 		{"Vanish.Settings.SilentContainers", "Stille Container", Material.CHEST,
 			"Unsichtbare Spieler öffnen Kisten und", "Co. ohne Animation, Ton und Vibration."},
 	};
-	// icons in row 1 at columns 1-8 (contiguous), status item directly below; close centred in bottom row
-	private static final int SIZE = 36, CLOSE = SIZE - 5;
+	// two groups of 4 icons at columns 1, 3, 5, 7 (rows 1 and 3, glass border, mirror-symmetric), status directly below; close at 49
+	private static final int SIZE = 54, CLOSE = 49;
+	/** Icon slot of setting i; the status item sits at slot + 9. */
+	private static final int[] SLOTS = {10, 12, 14, 16, 28, 30, 32, 34};
 
-	/** Icon slot of setting i. */
-	private static int slot(int i) { return 10 + i; }
+	private static int slot(int i) { return SLOTS[i]; }
 
 	private static ItemStack item(Material m, Component name, List<Component> lore) {
 		ItemStack i = new ItemStack(m);
@@ -96,8 +97,8 @@ public class CMDvsettings implements CommandExecutor {
 			Msg.noPermission(p);
 			return;
 		}
-		int col = slot % 9;
-		int i = (slot / 9 == 1 || slot / 9 == 2) && col >= 1 && col <= 8 ? col - 1 : -1;
+		int i = -1;
+		for (int k = 0; k < SLOTS.length; k++) if (slot == SLOTS[k] || slot == SLOTS[k] + 9) i = k;
 		if (slot == CLOSE) {
 			p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1f);
 			p.closeInventory();
