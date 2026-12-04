@@ -43,6 +43,8 @@ EasyVanish macht Spieler unsichtbar, verhindert Störungen durch Mobs und Item-A
 
 Die Permission-Namen sind über `Vanish.Permissions.*` in der Config änderbar.
 
+Spieler ohne die passende Berechtigung sehen `/v`, `/vanish`, `/vlist` und `/vsettings` nicht und bekommen "unbekannter Befehl". `/v` ist mit `use` oder `others` sichtbar.
+
 ## Konfiguration
 
 `plugins/EasyVanish/config.yml` mit allen Standardwerten (fehlende Keys werden beim Start automatisch ergänzt):
