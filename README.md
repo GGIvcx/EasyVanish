@@ -91,7 +91,7 @@ Vanish:
 
 `prefix` and `ActionBarMessage` use the [MiniMessage format](https://docs.advntr.dev/minimessage/format.html). The `Suffix` instead uses classic legacy color codes with `&`.
 
-By default, the suffix is set via a scoreboard team per player (`ev_…`) and works without any additional plugins. However, a player can only be in one team, so this can conflict with tab/nametag plugins that also put players into teams. For this case, there is the LuckPerms mode (`UseLuckPerms: true`), which sets a temporary LuckPerms suffix.
+By default, the suffix is set via a scoreboard team per player (`ev_…`) and works without any additional plugins. However, a player can only be in one team, so this can conflict with tab/nametag plugins that also put players into teams. For this case, there is the LuckPerms mode (`UseLuckPerms: true`), which sets a temporary LuckPerms suffix. LuckPerms only stores the suffix; to show it in the tab list (and above the head), use a tab plugin that reads LuckPerms prefixes/suffixes, such as [TAB](https://github.com/NEZNAMY/TAB).
 
 ### Silent containers
 
