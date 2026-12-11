@@ -3,7 +3,7 @@
   <groupId>de.ivcx</groupId>
   <artifactId>EasyVanish</artifactId>
   <name>EasyVanish</name>
-  <version>1.0</version>
+  <version>2.0</version>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>

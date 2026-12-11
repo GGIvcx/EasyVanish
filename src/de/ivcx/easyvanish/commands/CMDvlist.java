@@ -18,7 +18,6 @@ import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 
 public class CMDvlist implements CommandExecutor{
 
-	/** Marks the vlist GUI so Events can recognise and cancel clicks in it. */
 	public static class Holder implements InventoryHolder {
 		public Inventory getInventory() { return null; }
 	}
@@ -34,23 +33,23 @@ public class CMDvlist implements CommandExecutor{
 	public boolean onCommand (CommandSender sender, Command cmd, String labels, String[] args) {
 		if (!(sender instanceof Player p)) {
 			if (Main.Vanished.isEmpty()) {
-				Msg.send(sender, "<gray>Keine Spieler sind unsichtbar.");
+				Msg.send(sender, "<gray>No players are vanished.");
 				return true;
 			}
-			Msg.send(sender, "<gray>Unsichtbare Spieler <dark_gray>(</dark_gray><yellow><n></yellow><dark_gray>)</dark_gray>:", Placeholder.unparsed("n", String.valueOf(Main.Vanished.size())));
+			Msg.send(sender, "<gray>Vanished players <dark_gray>(</dark_gray><yellow><n></yellow><dark_gray>)</dark_gray>:", Placeholder.unparsed("n", String.valueOf(Main.Vanished.size())));
 			for (String name : Main.Vanished) Msg.send(sender, "<dark_gray>»</dark_gray> <yellow><name>", Placeholder.unparsed("name", name));
 			return true;
 		}
 		int n = Main.Vanished.size();
 		// 7 heads per row + 2 border rows, 3..6 rows; ponytail: more than 28 vanished players are not shown
 		int rows = Math.max(3, Math.min(6, (n + 6) / 7 + 2));
-		Inventory inv = Bukkit.createInventory(new Holder(), rows * 9, Msg.parse("<dark_gray>Unsichtbare Spieler <gray>(" + n + ")"));
+		Inventory inv = Bukkit.createInventory(new Holder(), rows * 9, Msg.parse("<dark_gray>Vanished players <gray>(" + n + ")"));
 
 		ItemStack pane = item(Material.GRAY_STAINED_GLASS_PANE, Component.empty());
 		for (int i = 0; i < inv.getSize(); i++) inv.setItem(i, pane);
 
 		if (n == 0) {
-			inv.setItem(rows / 2 * 9 + 4, item(Material.BARRIER, Msg.parse("<!italic><red>Keine Spieler sind unsichtbar")));
+			inv.setItem(rows / 2 * 9 + 4, item(Material.BARRIER, Msg.parse("<!italic><red>No players are vanished")));
 		}
 		// heads per row centred: odd count contiguous around column 4, even count with the centre column free
 		java.util.Iterator<String> it = Main.Vanished.iterator();
@@ -69,7 +68,7 @@ public class CMDvlist implements CommandExecutor{
 				inv.setItem(row * 9 + col, head);
 			}
 		}
-		inv.setItem(rows * 9 - 5, item(Material.BARRIER, Msg.parse("<!italic><red>Schließen")));
+		inv.setItem(rows * 9 - 5, item(Material.BARRIER, Msg.parse("<!italic><red>Close")));
 		p.openInventory(inv);
 		return true;
 	}

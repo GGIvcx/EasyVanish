@@ -3,27 +3,27 @@ version: '${project.version}'
 main: de.ivcx.easyvanish.Main
 api-version: '26.3'
 author: Ivcx
-description: Macht Spieler unsichtbar und zeigt eine Liste aller unsichtbaren Spieler.
+description: Vanishes players and lists all vanished players.
 prefix: EasyVanish
-depend: [LuckPerms]
+softdepend: [LuckPerms]
 commands:
   v:
-    description: Schaltet deine Unsichtbarkeit oder die eines anderen Spielers um.
-    usage: /v [Spieler]
+    description: Toggles your vanish or another player's.
+    usage: /v [player]
   vanish:
-    description: Schaltet deine Unsichtbarkeit oder die eines anderen Spielers um.
-    usage: /vanish [Spieler]
+    description: Toggles your vanish or another player's.
+    usage: /vanish [player]
   vlist:
-    description: Zeigt alle unsichtbaren Spieler an (online und offline).
+    description: Shows all vanished players (online and offline).
     usage: /vlist
     aliases: [vanishlist]
   vsettings:
-    description: Öffnet die Einstellungen des Plugins.
+    description: Opens the plugin settings.
     usage: /vsettings
     aliases: [vanishsettings]
 permissions:
   easysystems.vanish.*:
-    description: Gewährt alle Vanish-Berechtigungen.
+    description: Grants all vanish permissions.
     default: op
     children:
       easysystems.vanish.use: true
@@ -31,14 +31,14 @@ permissions:
       easysystems.vanish.see: true
       easysystems.vanish.settings: true
   easysystems.vanish.use:
-    description: Erlaubt es, dich selbst unsichtbar zu machen.
+    description: Allows vanishing yourself.
     default: op
   easysystems.vanish.others:
-    description: Erlaubt es, andere Spieler unsichtbar zu machen.
+    description: Allows vanishing other players.
     default: op
   easysystems.vanish.see:
-    description: Erlaubt es, unsichtbare Spieler zu sehen und die Liste zu öffnen.
+    description: Allows seeing vanished players and opening the list.
     default: op
   easysystems.vanish.settings:
-    description: Erlaubt es, die Einstellungen im Spiel zu ändern.
+    description: Allows changing settings in-game.
     default: op

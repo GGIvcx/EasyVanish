@@ -16,7 +16,6 @@ public class Msg {
 		return MM.deserialize(mm, r);
 	}
 
-	/** Prefix (from config, MiniMessage) + message. */
 	public static void send(CommandSender to, String mm, TagResolver... r) {
 		to.sendMessage(MM.deserialize(Main.getInstance().getConfig().getString("prefix") + mm, r));
 	}
@@ -32,7 +31,7 @@ public class Msg {
 	}
 
 	public static void noPermission(CommandSender to) {
-		error(to, "<red>Dafür hast du keine Berechtigung.");
+		error(to, "<red>You don't have permission to do that.");
 	}
 
 	private static void sound(CommandSender to, Sound s) {

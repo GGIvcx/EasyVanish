@@ -8,17 +8,16 @@ import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 
 public class Vanish {
 	
-	//control logic for show and hide functions
 	public static void toggleVanish (Player sender, Player target) {
 		Player t = (Player)target;
 		Player s = (Player)sender;
 		if(Main.Vanished.contains(t.getName())) {
 			Main.Vanished.remove(t.getName());
-			Msg.success(s, "<green>Du hast <yellow><name></yellow> wieder sichtbar gemacht.", Placeholder.unparsed("name", t.getName()));
+			Msg.success(s, "<green>You made <yellow><name></yellow> visible again.", Placeholder.unparsed("name", t.getName()));
 			showPlayer(t);
 		} else {
 			Main.Vanished.add(t.getName());
-			Msg.success(s, "<green>Du hast <yellow><name></yellow> unsichtbar gemacht.", Placeholder.unparsed("name", t.getName()));
+			Msg.success(s, "<green>You vanished <yellow><name></yellow>.", Placeholder.unparsed("name", t.getName()));
 			hidePlayer(t);
 		}
 		if(Main.getInstance().getConfig().getBoolean("Vanish.Settings.EnableParticles") == true) {playVisuals(t);}
@@ -51,7 +50,6 @@ public class Vanish {
 		
 	}
 	
-	//helper classes
 	private static void playVisuals (Player player) {
 		Player t = (Player)player;
 		for(int i=0;i<=5;i++){

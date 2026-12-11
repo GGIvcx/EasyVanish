@@ -127,7 +127,7 @@ public class SilentContainers implements Listener {
 		e.setCancelled(true);
 		if (e.getHand() != org.bukkit.inventory.EquipmentSlot.HAND) return;
 		if (!real.getViewers().isEmpty() || locked(bl)) {
-			Msg.error(p, "<red>Dieser Behälter ist gerade in Benutzung.");
+			Msg.error(p, "<red>This container is currently in use.");
 			return;
 		}
 		ItemStack[] snap = clone(real.getContents());
@@ -213,7 +213,7 @@ public class SilentContainers implements Listener {
 		later(() -> {
 			if (!open.contains(h)) return;
 			h.player.closeInventory();
-			Msg.error(h.player, "<red>Der Behälter wurde verändert und wird geschlossen.");
+			Msg.error(h.player, "<red>The container was changed and is being closed.");
 		});
 	}
 

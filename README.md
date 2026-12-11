@@ -10,12 +10,12 @@ EasyVanish macht Spieler unsichtbar, verhindert Störungen durch Mobs und Item-A
 
 ## Features
 
-- Dich selbst unsichtbar machen oder andere Spieler (`/v [Spieler]`)
+- Dich selbst unsichtbar machen oder andere Spieler (`/v [player]`)
 - Berechtigte Spieler sehen unsichtbare Spieler weiterhin (See-others)
 - Vanish-Liste als GUI (Köpfe aller unsichtbaren Spieler, online und offline); in der Konsole als Textliste
 - Einstellungsmenü (`/vsettings`) zum Umschalten der Optionen im Spiel
 - Actionbar-Hinweis für unsichtbare Spieler (blinkend, Text konfigurierbar)
-- LuckPerms-Suffix über dem Kopf unsichtbarer Spieler (konfigurierbar, abschaltbar)
+- Suffix hinter dem Namen unsichtbarer Spieler (standardmäßig über Scoreboard-Teams, optional über LuckPerms; konfigurierbar, abschaltbar)
 - Partikeleffekt beim Wechsel (abschaltbar)
 - Keine Join-/Quit-Nachricht und keine Advancements für unsichtbare Spieler (Advancements abschaltbar)
 - Unsichtbare Spieler werden in Serverliste und Spielerzahl verborgen (abschaltbar)
@@ -27,7 +27,7 @@ EasyVanish macht Spieler unsichtbar, verhindert Störungen durch Mobs und Item-A
 
 | Befehl | Beschreibung | Permission |
 |--------|--------------|------------|
-| `/v [Spieler]`, `/vanish [Spieler]` | Schaltet deine Unsichtbarkeit oder die eines anderen Online-Spielers um | `easysystems.vanish.use` (selbst), `easysystems.vanish.others` (andere) |
+| `/v [player]`, `/vanish [player]` | Schaltet deine Unsichtbarkeit oder die eines anderen Online-Spielers um | `easysystems.vanish.use` (selbst), `easysystems.vanish.others` (andere) |
 | `/vlist` (Alias `/vanishlist`) | Zeigt alle unsichtbaren Spieler an (online und offline) | `easysystems.vanish.see` |
 | `/vsettings` (Alias `/vanishsettings`) | Öffnet das Einstellungsmenü | `easysystems.vanish.settings` |
 
@@ -50,15 +50,16 @@ Spieler ohne die passende Berechtigung sehen `/v`, `/vanish`, `/vlist` und `/vse
 `plugins/EasyVanish/config.yml` mit allen Standardwerten (fehlende Keys werden beim Start automatisch ergänzt):
 
 ```yaml
-# Präfix für Chat-Rückmeldungen (MiniMessage-Format)
+# Prefix for chat feedback (MiniMessage format)
 prefix: '<gold>EasyVanish</gold> <dark_gray>┃</dark_gray> '
 Vanish:
   User:
     Suffix: '&8[&6V&8]'
-    ActionBarMessage: Du bist unsichtbar!
+    ActionBarMessage: You are vanished!
   Settings:
     EnableParticles: true
     EnableSuffix: true
+    UseLuckPerms: false
     EnableActionBar: true
     EnableItemPickup: false
     EnableMobTarget: false
@@ -75,10 +76,11 @@ Vanish:
 | Key | Beschreibung |
 |-----|--------------|
 | `prefix` | Präfix vor Chat-Rückmeldungen |
-| `Vanish.User.Suffix` | LuckPerms-Suffix für unsichtbare Spieler (Legacy-Farbcodes mit `&`) |
+| `Vanish.User.Suffix` | Suffix für unsichtbare Spieler (Legacy-Farbcodes mit `&`) |
 | `Vanish.User.ActionBarMessage` | Text der Actionbar (blinkt zwischen hell- und dunkelgrün, MiniMessage) |
 | `Vanish.Settings.EnableParticles` | Partikel beim Wechsel |
 | `Vanish.Settings.EnableSuffix` | Suffix anzeigen |
+| `Vanish.Settings.UseLuckPerms` | Suffix über LuckPerms statt über Scoreboard-Teams setzen (nur wirksam, wenn LuckPerms installiert ist; sonst Fallback auf Scoreboard) |
 | `Vanish.Settings.EnableActionBar` | Actionbar anzeigen |
 | `Vanish.Settings.EnableItemPickup` | Unsichtbare dürfen Items aufheben |
 | `Vanish.Settings.EnableMobTarget` | Mobs dürfen unsichtbare Spieler anvisieren |
@@ -87,7 +89,9 @@ Vanish:
 | `Vanish.Settings.SilentContainers` | Container lautlos öffnen (siehe unten) |
 | `Vanish.Permissions.*` | Permission-Namen für Nutzen, Nutzen bei anderen, Sehen und Einstellungen |
 
-`prefix` und `ActionBarMessage` verwenden das [MiniMessage-Format](https://docs.advntr.dev/minimessage/format.html). Der `Suffix` wird an LuckPerms übergeben und nutzt stattdessen klassische Legacy-Farbcodes mit `&`.
+`prefix` und `ActionBarMessage` verwenden das [MiniMessage-Format](https://docs.advntr.dev/minimessage/format.html). Der `Suffix` nutzt stattdessen klassische Legacy-Farbcodes mit `&`.
+
+Standardmäßig wird der Suffix über ein Scoreboard-Team pro Spieler (`ev_…`) gesetzt und funktioniert ohne weitere Plugins. Ein Spieler kann aber nur in einem Team sein, daher kann das mit Tab-/Nametag-Plugins kollidieren, die Spieler ebenfalls in Teams setzen. Für diesen Fall gibt es den LuckPerms-Modus (`UseLuckPerms: true`), der einen temporären LuckPerms-Suffix setzt.
 
 ### Stille Container
 
@@ -95,8 +99,8 @@ Unsichtbare Spieler (nicht im Zuschauermodus) bekommen beim Rechtsklick auf Truh
 
 ## Installation
 
-1. LuckPerms installieren (Pflicht).
-2. `EasyVanish-1.0.jar` in den Ordner `plugins/` legen.
+1. Optional: LuckPerms installieren (nur für den optionalen LuckPerms-Suffix-Modus nötig).
+2. `EasyVanish-2.0.jar` in den Ordner `plugins/` legen.
 3. Die alte `Vanish`-Jar entfernen.
 4. Server neu starten.
 
@@ -114,7 +118,7 @@ Voraussetzung: JDK 25 und Maven.
 JAVA_HOME=<JDK 25> mvn clean package
 ```
 
-Das Ergebnis liegt in `target/EasyVanish-1.0.jar`.
+Das Ergebnis liegt in `target/EasyVanish-2.0.jar`.
 
 ---
 

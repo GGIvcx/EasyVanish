@@ -15,6 +15,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 
 import de.ivcx.easyvanish.Main;
 import de.ivcx.easyvanish.Msg;
+import de.ivcx.easyvanish.Scoreboards;
 import de.ivcx.easyvanish.Vanish;
 import de.ivcx.easyvanish.commands.CMDvlist;
 import de.ivcx.easyvanish.commands.CMDvsettings;
@@ -32,16 +33,13 @@ public class Events implements Listener{
 
 	@EventHandler
 	public void onJoin(PlayerJoinEvent e) {
-		//e.getPlayer().setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
 		Player p = e.getPlayer();
 		
-		//logik wenn der spieler der joint vanish ist
 		if(Main.Vanished.contains(p.getName())) {
 			e.joinMessage(null);
-			Msg.send(p, "<red>Du bist noch immer unsichtbar!");
+			Msg.send(p, "<red>You are still vanished!");
 		}
 		
-		//logik für andere spieler die im vanish sind beim join
 		for (Player all : Bukkit.getOnlinePlayers()) {
 			if (Main.Vanished.contains(all.getName())) {
 				Vanish.hidePlayer(all);
@@ -54,7 +52,7 @@ public class Events implements Listener{
 		Player p = e.getPlayer();
 		if(Main.Vanished.contains(p.getName())) {
 			e.quitMessage(null);
-			
+			Scoreboards.removeSuffix(p);
 		}
 		
 	}  
