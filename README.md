@@ -2,52 +2,52 @@
 
 # EasyVanish
 
-> Unsichtbar sein, ohne Spuren zu hinterlassen.
+> Be invisible without leaving a trace.
 
 ![Paper](https://img.shields.io/badge/Paper-26.3-blue) ![Java](https://img.shields.io/badge/Java-25-orange)
 
-EasyVanish macht Spieler unsichtbar, verhindert Störungen durch Mobs und Item-Aufnahme und zeigt eine Liste aller unsichtbaren Spieler (früher unter dem Namen "Vanish" veröffentlicht).
+EasyVanish makes players invisible, prevents mob interference and item pickup, and shows a list of all invisible players (previously published under the name "Vanish").
 
 ## Features
 
-- Dich selbst unsichtbar machen oder andere Spieler (`/v [player]`)
-- Berechtigte Spieler sehen unsichtbare Spieler weiterhin (See-others)
-- Vanish-Liste als GUI (Köpfe aller unsichtbaren Spieler, online und offline); in der Konsole als Textliste
-- Einstellungsmenü (`/vsettings`) zum Umschalten der Optionen im Spiel
-- Actionbar-Hinweis für unsichtbare Spieler (blinkend, Text konfigurierbar)
-- Suffix hinter dem Namen unsichtbarer Spieler (standardmäßig über Scoreboard-Teams, optional über LuckPerms; konfigurierbar, abschaltbar)
-- Partikeleffekt beim Wechsel (abschaltbar)
-- Keine Join-/Quit-Nachricht und keine Advancements für unsichtbare Spieler (Advancements abschaltbar)
-- Unsichtbare Spieler werden in Serverliste und Spielerzahl verborgen (abschaltbar)
-- Standardmäßig keine Verfolgung durch Mobs und kein Aufheben von Items
-- Stille Container: Truhen, Redstone-Truhen, Fässer, Shulkerboxen und Endertruhen lautlos öffnen (keine Deckel-Animation, kein Ton, keine Sculk-Vibration, kein Redstone-Signal); abschaltbar
-- Der Vanish-Status bleibt über Server-Neustarts erhalten
+- Make yourself or other players invisible (`/v [player]`)
+- Players with permission can still see invisible players (See-others)
+- Vanish list as a GUI (heads of all invisible players, online and offline); in the console as a text list
+- Settings menu (`/vsettings`) to toggle options in-game
+- Actionbar notice for invisible players (blinking, configurable text)
+- Suffix after the name of invisible players (by default via scoreboard teams, optionally via LuckPerms; configurable, can be disabled)
+- Particle effect when toggling (can be disabled)
+- No join/quit message and no advancements for invisible players (advancements can be disabled)
+- Invisible players are hidden from the server list and player count (can be disabled)
+- By default, no mob targeting and no item pickup
+- Silent containers: open chests, trapped chests, barrels, shulker boxes and ender chests silently (no lid animation, no sound, no sculk vibration, no redstone signal); can be disabled
+- The vanish status persists across server restarts
 
-## Befehle
+## Commands
 
-| Befehl | Beschreibung | Permission |
+| Command | Description | Permission |
 |--------|--------------|------------|
-| `/v [player]`, `/vanish [player]` | Schaltet deine Unsichtbarkeit oder die eines anderen Online-Spielers um | `easysystems.vanish.use` (selbst), `easysystems.vanish.others` (andere) |
-| `/vlist` (Alias `/vanishlist`) | Zeigt alle unsichtbaren Spieler an (online und offline) | `easysystems.vanish.see` |
-| `/vsettings` (Alias `/vanishsettings`) | Öffnet das Einstellungsmenü | `easysystems.vanish.settings` |
+| `/v [player]`, `/vanish [player]` | Toggles your invisibility or that of another online player | `easysystems.vanish.use` (self), `easysystems.vanish.others` (others) |
+| `/vlist` (alias `/vanishlist`) | Shows all invisible players (online and offline) | `easysystems.vanish.see` |
+| `/vsettings` (alias `/vanishsettings`) | Opens the settings menu | `easysystems.vanish.settings` |
 
-## Berechtigungen
+## Permissions
 
-| Permission | Standard | Beschreibung |
+| Permission | Default | Description |
 |------------|----------|--------------|
-| `easysystems.vanish.*` | op | Alle Vanish-Berechtigungen |
-| `easysystems.vanish.use` | op | Sich selbst unsichtbar machen |
-| `easysystems.vanish.others` | op | Andere Spieler unsichtbar machen |
-| `easysystems.vanish.see` | op | Unsichtbare Spieler sehen und die Liste öffnen |
-| `easysystems.vanish.settings` | op | Einstellungen im Spiel ändern |
+| `easysystems.vanish.*` | op | All vanish permissions |
+| `easysystems.vanish.use` | op | Make yourself invisible |
+| `easysystems.vanish.others` | op | Make other players invisible |
+| `easysystems.vanish.see` | op | See invisible players and open the list |
+| `easysystems.vanish.settings` | op | Change settings in-game |
 
-Die Permission-Namen sind über `Vanish.Permissions.*` in der Config änderbar.
+The permission names can be changed via `Vanish.Permissions.*` in the config.
 
-Spieler ohne die passende Berechtigung sehen `/v`, `/vanish`, `/vlist` und `/vsettings` nicht und bekommen "unbekannter Befehl". `/v` ist mit `use` oder `others` sichtbar.
+Players without the matching permission do not see `/v`, `/vanish`, `/vlist` and `/vsettings` and get "unknown command". `/v` is visible with `use` or `others`.
 
-## Konfiguration
+## Configuration
 
-`plugins/EasyVanish/config.yml` mit allen Standardwerten (fehlende Keys werden beim Start automatisch ergänzt):
+`plugins/EasyVanish/config.yml` with all default values (missing keys are added automatically on startup):
 
 ```yaml
 # Prefix for chat feedback (MiniMessage format)
@@ -73,53 +73,53 @@ Vanish:
     Settings: easysystems.vanish.settings
 ```
 
-| Key | Beschreibung |
+| Key | Description |
 |-----|--------------|
-| `prefix` | Präfix vor Chat-Rückmeldungen |
-| `Vanish.User.Suffix` | Suffix für unsichtbare Spieler (Legacy-Farbcodes mit `&`) |
-| `Vanish.User.ActionBarMessage` | Text der Actionbar (blinkt zwischen hell- und dunkelgrün, MiniMessage) |
-| `Vanish.Settings.EnableParticles` | Partikel beim Wechsel |
-| `Vanish.Settings.EnableSuffix` | Suffix anzeigen |
-| `Vanish.Settings.UseLuckPerms` | Suffix über LuckPerms statt über Scoreboard-Teams setzen (nur wirksam, wenn LuckPerms installiert ist; sonst Fallback auf Scoreboard) |
-| `Vanish.Settings.EnableActionBar` | Actionbar anzeigen |
-| `Vanish.Settings.EnableItemPickup` | Unsichtbare dürfen Items aufheben |
-| `Vanish.Settings.EnableMobTarget` | Mobs dürfen unsichtbare Spieler anvisieren |
-| `Vanish.Settings.HideAdvancements` | Unsichtbare erhalten keine Advancements |
-| `Vanish.Settings.HideFromServerList` | Unsichtbare in Serverliste und Spielerzahl verbergen |
-| `Vanish.Settings.SilentContainers` | Container lautlos öffnen (siehe unten) |
-| `Vanish.Permissions.*` | Permission-Namen für Nutzen, Nutzen bei anderen, Sehen und Einstellungen |
+| `prefix` | Prefix before chat feedback |
+| `Vanish.User.Suffix` | Suffix for invisible players (legacy color codes with `&`) |
+| `Vanish.User.ActionBarMessage` | Actionbar text (blinks between light and dark green, MiniMessage) |
+| `Vanish.Settings.EnableParticles` | Particles when toggling |
+| `Vanish.Settings.EnableSuffix` | Show suffix |
+| `Vanish.Settings.UseLuckPerms` | Set the suffix via LuckPerms instead of scoreboard teams (only effective if LuckPerms is installed; otherwise falls back to scoreboard) |
+| `Vanish.Settings.EnableActionBar` | Show actionbar |
+| `Vanish.Settings.EnableItemPickup` | Invisible players may pick up items |
+| `Vanish.Settings.EnableMobTarget` | Mobs may target invisible players |
+| `Vanish.Settings.HideAdvancements` | Invisible players receive no advancements |
+| `Vanish.Settings.HideFromServerList` | Hide invisible players from the server list and player count |
+| `Vanish.Settings.SilentContainers` | Open containers silently (see below) |
+| `Vanish.Permissions.*` | Permission names for use, use on others, seeing and settings |
 
-`prefix` und `ActionBarMessage` verwenden das [MiniMessage-Format](https://docs.advntr.dev/minimessage/format.html). Der `Suffix` nutzt stattdessen klassische Legacy-Farbcodes mit `&`.
+`prefix` and `ActionBarMessage` use the [MiniMessage format](https://docs.advntr.dev/minimessage/format.html). The `Suffix` instead uses classic legacy color codes with `&`.
 
-Standardmäßig wird der Suffix über ein Scoreboard-Team pro Spieler (`ev_…`) gesetzt und funktioniert ohne weitere Plugins. Ein Spieler kann aber nur in einem Team sein, daher kann das mit Tab-/Nametag-Plugins kollidieren, die Spieler ebenfalls in Teams setzen. Für diesen Fall gibt es den LuckPerms-Modus (`UseLuckPerms: true`), der einen temporären LuckPerms-Suffix setzt.
+By default, the suffix is set via a scoreboard team per player (`ev_…`) and works without any additional plugins. However, a player can only be in one team, so this can conflict with tab/nametag plugins that also put players into teams. For this case, there is the LuckPerms mode (`UseLuckPerms: true`), which sets a temporary LuckPerms suffix.
 
-### Stille Container
+### Silent containers
 
-Unsichtbare Spieler (nicht im Zuschauermodus) bekommen beim Rechtsklick auf Truhe, Redstone-Truhe, Fass oder Shulkerbox eine virtuelle Kopie des Inhalts; jede Änderung wird sofort in den echten Behälter übernommen. Solange die Kopie offen ist, sind Trichter blockiert; öffnet, zerstört oder sprengt jemand anderes den Behälter, wird die Kopie vorher geschlossen. Endertruhen werden direkt geöffnet. Abgeschlossene (Lock) oder verdeckte Truhen werden unverändert vom Spiel behandelt (mit Geräuschen).
+Invisible players (not in spectator mode) who right-click a chest, trapped chest, barrel or shulker box get a virtual copy of the contents; every change is applied to the real container immediately. While the copy is open, hoppers are blocked; if someone else opens, destroys or blows up the container, the copy is closed beforehand. Ender chests are opened directly. Locked or hidden chests are handled by the game unchanged (with sounds).
 
 ## Installation
 
-1. Optional: LuckPerms installieren (nur für den optionalen LuckPerms-Suffix-Modus nötig).
-2. `EasyVanish-2.0.jar` in den Ordner `plugins/` legen.
-3. Die alte `Vanish`-Jar entfernen.
-4. Server neu starten.
+1. Optional: install LuckPerms (only needed for the optional LuckPerms suffix mode).
+2. Put `EasyVanish-2.0.jar` in the `plugins/` folder.
+3. Remove the old `Vanish` jar.
+4. Restart the server.
 
-Beim ersten Start wird alles Nötige automatisch übernommen:
+On first start, everything needed is taken over automatically:
 
-- `config.yml` und `vanished.yml` aus `plugins/Vanish` werden nach `plugins/EasyVanish` kopiert (nur wenn dort noch nichts existiert).
-- Alte Config-Werte werden migriert: das Präfix (`Vanish.System.Prefix`) wird zum Key `prefix`, alter Standard-Suffix und alte englische Actionbar-Nachricht werden auf die neuen Standards gesetzt.
-- Alte Permission-Standards werden ersetzt: `Vanish.use` wird zu `easysystems.vanish.use`, `Vanish.others` zu `easysystems.vanish.others`, `Vanish.seeOthers` zu `easysystems.vanish.see`. Bitte die Rechtevergabe (z. B. in LuckPerms) entsprechend anpassen.
+- `config.yml` and `vanished.yml` from `plugins/Vanish` are copied to `plugins/EasyVanish` (only if nothing exists there yet).
+- Old config values are migrated: the prefix (`Vanish.System.Prefix`) becomes the key `prefix`; the old default suffix and the old English actionbar message are set to the new defaults.
+- Old permission defaults are replaced: `Vanish.use` becomes `easysystems.vanish.use`, `Vanish.others` becomes `easysystems.vanish.others`, `Vanish.seeOthers` becomes `easysystems.vanish.see`. Please adjust the permission assignments (e.g. in LuckPerms) accordingly.
 
 ## Build
 
-Voraussetzung: JDK 25 und Maven.
+Requirements: JDK 25 and Maven.
 
 ```bash
 JAVA_HOME=<JDK 25> mvn clean package
 ```
 
-Das Ergebnis liegt in `target/EasyVanish-2.0.jar`.
+The result is in `target/EasyVanish-2.0.jar`.
 
 ---
 
-Teil von **EasySystems** (Ivcx). Weitere Plugins: EasyBans, EasyDeathCount, EasyHelp, EasyLogs, EasyMaintenance, EasyStats, EasyTeams, EasyTweaks.
+Part of **EasySystems** (Ivcx). Other plugins: EasyBans, EasyDeathCount, EasyHelp, EasyLogs, EasyMaintenance, EasyStats, EasyTeams, EasyTweaks.
